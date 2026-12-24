@@ -4,6 +4,7 @@
 
 Sizes are in decimal units: 1 kB is 1000 bytes and 1 GB is 10⁹ bytes.
 
+- **Cache and an example record**: the cache's name and, on the last line or two of its row, one real record of its output, to show what a record looks like. It is read from the published `dist` branch: the first record that is not empty in the output named after the cache. Any other output the cache publishes is not shown. The record is shortened: a string of more than 32 characters is cut to its first 16, a decimal is rounded to four significant digits, a list keeps its first item, and an object that would not fit in two lines keeps only its first entries. An ellipsis (…) stands for what is left out of a string, a list or an object. A cache with no such output on `dist` has no example.
 - **Sourcedata**: the caches the cache's `cache.toml` declares as `[[inputs]]`, one per line. *DANDI archive* means it declares none and reads the archive itself.
 - **Used by**: the caches that declare it as an input.
 - **Data**: the data under `derivatives/` on the cache's `derivatives` branch. A Zarr store counts the bytes of data it holds.
