@@ -25,8 +25,8 @@ other than the template. For each one:
   times that of each cache upstream of it that reports one, so a cache done with its sourcedata while
   that sourcedata is half done stands at half. Given only when it differs from the cache's own.
 - `example`: one record of the output named after the cache, as published on the `dist` branch, shortened to
-  show its structure: long strings are cut, decimals rounded, and most items of a list or of a large object
-  left out, each marked by an ellipsis.
+  show its structure: decimals are rounded, and an ellipsis marks where a long string is cut or where items
+  of a list or of a large object are left out.
 
 Usage: `python3 code/dashboard.py --output <directory>`, which writes `dashboard.svg` and `dashboard.tsv`
 (lists joined by commas), or `python3 code/dashboard.py --mermaid` for the README's diagram of the inputs.
@@ -73,7 +73,8 @@ LOGS_TO_SEARCH = 5
 RETRY_DELAYS = (5, 20, 60)
 #: How much of a published output, still compressed, to read for its example record; the whole can be 35 MB.
 EXAMPLE_BYTES = 64 * 1024
-#: An example is shortened until it takes at most this many lines of this many characters.
+#: An example is shortened until it takes at most this many lines of this many characters. That many characters
+#: must fit between `NAME_X` and `PERCENT_X` in the 11 px type of `.record`.
 EXAMPLE_LINES, EXAMPLE_WIDTH = 2, 200
 #: In an example, a string longer than the first is cut to the second.
 LONG_STRING, CUT_STRING = 32, 16
@@ -193,13 +194,13 @@ def first_records(compressed: bytes, /) -> list:
     return [json.loads(line) for line in text.strip().split(b"\n") if line]
 
 
-def has_value(record, /) -> bool:
+def has_value(record: object, /) -> bool:
     """Whether a record, `{key: value}` or a bare value, holds more than a null or something empty."""
     values = record.values() if isinstance(record, dict) else [record]
     return any(value not in (None, {}, [], "") for value in values)
 
 
-def abridge(value, entries: int, /) -> str:
+def abridge(value: object, entries: int, /) -> str:
     """A value as JSON with its long strings cut, floats rounded, and all but the first items left out.
 
     A list keeps one item and an object `entries` of them, at every level, with an ellipsis for the rest.
@@ -223,7 +224,7 @@ def example_lines(text: str, /) -> list[str]:
     return textwrap.wrap(text, EXAMPLE_WIDTH, break_long_words=False, break_on_hyphens=False)
 
 
-def example_text(record, /) -> str:
+def example_text(record: object, /) -> str:
     """A record on one line, with as many entries of its objects as fit in the lines an example may take."""
     # An entry takes more than one character, so an object with more entries than this could not fit whole.
     for entries in range(EXAMPLE_LINES * EXAMPLE_WIDTH, -1, -1):
@@ -234,7 +235,7 @@ def example_text(record, /) -> str:
 
 
 def example(repo: str, sha: str, blobs: list[dict], /) -> str | None:
-    """A shortened record of the published output named after the cache, or `None` if there is none to read."""
+    """A shortened record of the published output named after the cache, or `None` if there is none that can be read."""
     output = f"derivatives/{repo.replace('-', '_')}"
     published = {entry["path"] for entry in blobs}
     # A large output is published as a Zarr store, whose first chunk is compressed in the same way.
@@ -242,7 +243,13 @@ def example(repo: str, sha: str, blobs: list[dict], /) -> str | None:
     if path is None:
         return None
     with open_url(f"{RAW}/{ORGANIZATION}/{repo}/{sha}/{path}") as response:
-        records = first_records(response.read(EXAMPLE_BYTES))
+        compressed = response.read(EXAMPLE_BYTES)
+    # The example only illustrates, so an output that is not gzip or not JSON Lines must not end the whole run.
+    try:
+        records = first_records(compressed)
+    except (zlib.error, ValueError) as error:
+        print(f"::warning::{path} of {repo} could not be decoded, so it has no example: {error}")
+        return None
     return example_text(next(filter(has_value, records), records[0])) if records else None
 
 
