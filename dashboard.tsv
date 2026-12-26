@@ -1,0 +1,20 @@
+cache	sourcedata	used_by	derivatives_data	derivatives_files	dist_bytes	updated	recorded	candidates	end_to_end	truncated
+content-id-to-dandiset-paths		content-id-to-usage-dandiset-path	180162318	320003276	34911745	2026-12-26T12:51:20Z				False
+dandiset-id-to-number-of-assets			2505497	160003268	7767	2026-12-26T13:00:45Z	1319	1319		False
+dandiset-id-to-title			2567805	160003268	31253	2026-12-26T12:52:30Z	1319	1319		False
+content-id-to-usage-dandiset-path	content-id-to-dandiset-paths	content-id-to-nwb-file,dandiset-id-to-total-size,qualifying-aind-content-ids,usage-dandiset-path-to-asset-size	149966949	242444909	35299047	2026-12-26T13:43:16Z				False
+content-id-to-nwb-file	content-id-to-usage-dandiset-path	content-id-to-valid-nwb-file,qualifying-lfp-content-ids	37926588	80001638	12152206	2026-12-26T07:12:14Z				False
+usage-dandiset-path-to-asset-size	content-id-to-usage-dandiset-path	dandiset-id-to-total-size	44467135	80001638	22305354	2026-12-26T07:23:43Z				False
+content-id-to-valid-nwb-file	content-id-to-nwb-file	qualifying-aind-content-ids,qualifying-lfp-content-ids,valid-nwb-file-to-array-sizes,valid-nwb-file-to-byte-weighted-hill-numbers,valid-nwb-file-to-chunk-stats,valid-nwb-file-to-cophenetic-index,valid-nwb-file-to-number-of-datasets,valid-nwb-file-to-number-of-groups,valid-nwb-file-to-out-degrees,valid-nwb-file-to-sackin-index	86102921	210336562	16649020	2026-12-26T09:04:49Z				False
+dandiset-id-to-total-size	content-id-to-usage-dandiset-path,usage-dandiset-path-to-asset-size		31366	80002295	7322	2026-12-26T07:58:25Z				False
+qualifying-lfp-content-ids	content-id-to-valid-nwb-file,content-id-to-nwb-file	qualifying-aind-content-ids	11965816	130334920	5345188	2026-12-26T13:20:56Z	234278	234278		False
+valid-nwb-file-to-array-sizes	content-id-to-valid-nwb-file	valid-nwb-file-to-byte-weighted-structure	17279212984	17330334924	686322220	2026-12-26T13:33:18Z	252767	252767		False
+valid-nwb-file-to-byte-weighted-hill-numbers	content-id-to-valid-nwb-file		91455769	150998210	24051109	2026-12-26T09:54:29Z	252738	252767		False
+valid-nwb-file-to-chunk-stats	content-id-to-valid-nwb-file		59391334	80001638	8121909	2026-12-26T09:45:31Z	252767	252767		False
+valid-nwb-file-to-cophenetic-index	content-id-to-valid-nwb-file		11849405	80001638	5762269	2026-12-26T10:41:06Z	252738	252767		False
+valid-nwb-file-to-number-of-datasets	content-id-to-valid-nwb-file		11515450	80002093	5660392	2026-12-26T09:50:01Z	252767	252767		False
+valid-nwb-file-to-number-of-groups	content-id-to-valid-nwb-file		11411925	80002089	5609138	2026-12-26T07:29:03Z	252767	252767		False
+valid-nwb-file-to-out-degrees	content-id-to-valid-nwb-file		49092411	80001638	7650075	2026-12-26T09:12:12Z	252738	252767		False
+valid-nwb-file-to-sackin-index	content-id-to-valid-nwb-file		15904911	80002269	6228524	2026-12-26T08:57:13Z	252767	252767		False
+qualifying-aind-content-ids	qualifying-lfp-content-ids,content-id-to-usage-dandiset-path,content-id-to-valid-nwb-file		267726	231001464	128288	2026-12-26T06:49:22Z	4287	4287		False
+valid-nwb-file-to-byte-weighted-structure	valid-nwb-file-to-array-sizes		230259757	251661518	34676908	2026-12-24T11:01:45Z				False

@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="926" viewBox="0 0 1450 926" role="img" aria-labelledby="title desc">
+<title id="title">DANDI caches</title>
+<desc id="desc">Sources, size, last update and progress of 19 DANDI caches. Updated 2026-12-26 14:59 UTC.</desc>
+<style>
+  svg { --surface: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+        --grid: #e1e0d9; --track: #ecebe6; --series: #2a78d6;
+        --whole: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+          --grid: #2c2c2a; --track: #2c2c2a; --series: #3987e5;
+          --whole: #d95926; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         fill: var(--text-primary); font-size: 13px; }
+  .surface { fill: var(--surface); }
+  .updated { fill: var(--text-secondary); font-size: 12px; }
+  .list { fill: var(--text-secondary); font-size: 12px; }
+  .head { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .num { font-variant-numeric: tabular-nums; }
+  .none { fill: var(--muted); }
+  .rule { stroke: var(--grid); stroke-width: 1; }
+  .track { fill: var(--track); }
+  .bar { fill: var(--series); }
+  .whole { fill: var(--whole); }
+  .age { fill: var(--age); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .age { fill: var(--age-dark); } }
+</style>
+<rect class="surface" width="1450" height="926" rx="8"/>
+<text class="updated" x="1426" y="910" text-anchor="end">Table last updated: 2026-12-26 14:59 UTC</text>
+<rect class="bar" x="24" y="901" width="10" height="10" rx="2"/>
+<text class="updated" x="40" y="910">Processed of its sourcedata</text>
+<text class="head" x="24" y="32">Cache</text>
+<text class="head" x="300" y="32">Sourcedata</text>
+<text class="head" x="530" y="32">Used by</text>
+<text class="head" x="830" y="32" text-anchor="middle">data</text>
+<text class="head" x="940" y="32" text-anchor="middle">on disk</text>
+<text class="head" x="1050" y="32" text-anchor="middle">dist</text>
+<text class="head" x="1180" y="32" text-anchor="middle">Cache last updated (UTC)</text>
+<text class="head" x="1355" y="32" text-anchor="middle">Processed</text>
+<line class="rule" x1="24" x2="1426" y1="38" y2="38"/>
+<text x="24" y="63" text-anchor="start">content-id-to-dandiset-paths</text>
+<text x="300" y="63" text-anchor="start" class="list none">DANDI archive</text>
+<text x="530" y="63" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="830" y="63" text-anchor="middle" class="num">180 MB</text>
+<text x="940" y="63" text-anchor="middle" class="num">320 MB</text>
+<text x="1050" y="63" text-anchor="middle" class="num">34.9 MB</text>
+<text x="1180" y="63" text-anchor="middle" class="num age" style="--age: #2e8024; --age-dark: #5fbe54">2026-12-26 12:51</text>
+<text x="1355" y="63" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="73" y2="73"/>
+<text x="24" y="93" text-anchor="start">dandiset-id-to-number-of-assets</text>
+<text x="300" y="93" text-anchor="start" class="list none">DANDI archive</text>
+<text x="530" y="93" text-anchor="start" class="list none">—</text>
+<text x="830" y="93" text-anchor="middle" class="num">2.51 MB</text>
+<text x="940" y="93" text-anchor="middle" class="num">160 MB</text>
+<text x="1050" y="93" text-anchor="middle" class="num">7.77 kB</text>
+<text x="1180" y="93" text-anchor="middle" class="num age" style="--age: #2d8024; --age-dark: #5fbe55">2026-12-26 13:00</text>
+<rect class="track" x="1284" y="85" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="85" width="80.0" height="8" rx="4"/>
+<text x="1426" y="93" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="103" y2="103"/>
+<text x="24" y="123" text-anchor="start">dandiset-id-to-title</text>
+<text x="300" y="123" text-anchor="start" class="list none">DANDI archive</text>
+<text x="530" y="123" text-anchor="start" class="list none">—</text>
+<text x="830" y="123" text-anchor="middle" class="num">2.57 MB</text>
+<text x="940" y="123" text-anchor="middle" class="num">160 MB</text>
+<text x="1050" y="123" text-anchor="middle" class="num">31.3 kB</text>
+<text x="1180" y="123" text-anchor="middle" class="num age" style="--age: #2e8024; --age-dark: #5fbe54">2026-12-26 12:52</text>
+<rect class="track" x="1284" y="115" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="115" width="80.0" height="8" rx="4"/>
+<text x="1426" y="123" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="133" y2="133"/>
+<text x="24" y="153" text-anchor="start">content-id-to-usage-dandiset-path</text>
+<text x="300" y="153" text-anchor="start" class="list">content-id-to-dandiset-paths</text>
+<text x="530" y="153" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="530" y="169" text-anchor="start" class="list">dandiset-id-to-total-size</text>
+<text x="530" y="185" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="530" y="201" text-anchor="start" class="list">usage-dandiset-path-to-asset-size</text>
+<text x="830" y="153" text-anchor="middle" class="num">150 MB</text>
+<text x="940" y="153" text-anchor="middle" class="num">242 MB</text>
+<text x="1050" y="153" text-anchor="middle" class="num">35.3 MB</text>
+<text x="1180" y="153" text-anchor="middle" class="num age" style="--age: #288028; --age-dark: #5bbf57">2026-12-26 13:43</text>
+<text x="1355" y="153" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="211" y2="211"/>
+<text x="24" y="231" text-anchor="start">content-id-to-nwb-file</text>
+<text x="300" y="231" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="530" y="231" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="247" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="830" y="231" text-anchor="middle" class="num">37.9 MB</text>
+<text x="940" y="231" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="231" text-anchor="middle" class="num">12.2 MB</text>
+<text x="1180" y="231" text-anchor="middle" class="num age" style="--age: #487d00; --age-dark: #7aba3c">2026-12-26 07:12</text>
+<text x="1355" y="231" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="257" y2="257"/>
+<text x="24" y="277" text-anchor="start">usage-dandiset-path-to-asset-size</text>
+<text x="300" y="277" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="530" y="277" text-anchor="start" class="list">dandiset-id-to-total-size</text>
+<text x="830" y="277" text-anchor="middle" class="num">44.5 MB</text>
+<text x="940" y="277" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="277" text-anchor="middle" class="num">22.3 MB</text>
+<text x="1180" y="277" text-anchor="middle" class="num age" style="--age: #477d00; --age-dark: #79ba3d">2026-12-26 07:23</text>
+<text x="1355" y="277" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="287" y2="287"/>
+<text x="24" y="307" text-anchor="start">content-id-to-valid-nwb-file</text>
+<text x="300" y="307" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="530" y="307" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="530" y="323" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="530" y="339" text-anchor="start" class="list">valid-nwb-file-to-array-sizes</text>
+<text x="530" y="355" text-anchor="start" class="list">valid-nwb-file-to-byte-weighted-hill-numbers</text>
+<text x="530" y="371" text-anchor="start" class="list">valid-nwb-file-to-chunk-stats</text>
+<text x="530" y="387" text-anchor="start" class="list">valid-nwb-file-to-cophenetic-index</text>
+<text x="530" y="403" text-anchor="start" class="list">valid-nwb-file-to-number-of-datasets</text>
+<text x="530" y="419" text-anchor="start" class="list">valid-nwb-file-to-number-of-groups</text>
+<text x="530" y="435" text-anchor="start" class="list">valid-nwb-file-to-out-degrees</text>
+<text x="530" y="451" text-anchor="start" class="list">valid-nwb-file-to-sackin-index</text>
+<text x="830" y="307" text-anchor="middle" class="num">86.1 MB</text>
+<text x="940" y="307" text-anchor="middle" class="num">210 MB</text>
+<text x="1050" y="307" text-anchor="middle" class="num">16.6 MB</text>
+<text x="1180" y="307" text-anchor="middle" class="num age" style="--age: #407e0e; --age-dark: #72bb44">2026-12-26 09:04</text>
+<text x="1355" y="307" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="461" y2="461"/>
+<text x="24" y="481" text-anchor="start">dandiset-id-to-total-size</text>
+<text x="300" y="481" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="300" y="497" text-anchor="start" class="list">usage-dandiset-path-to-asset-size</text>
+<text x="530" y="481" text-anchor="start" class="list none">—</text>
+<text x="830" y="481" text-anchor="middle" class="num">31.4 kB</text>
+<text x="940" y="481" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="481" text-anchor="middle" class="num">7.32 kB</text>
+<text x="1180" y="481" text-anchor="middle" class="num age" style="--age: #457d03; --age-dark: #77ba3f">2026-12-26 07:58</text>
+<text x="1355" y="481" text-anchor="middle" class="none">—</text>
+<line class="rule" x1="24" x2="1426" y1="507" y2="507"/>
+<text x="24" y="527" text-anchor="start">qualifying-lfp-content-ids</text>
+<text x="300" y="527" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="300" y="543" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="530" y="527" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="830" y="527" text-anchor="middle" class="num">12.0 MB</text>
+<text x="940" y="527" text-anchor="middle" class="num">130 MB</text>
+<text x="1050" y="527" text-anchor="middle" class="num">5.35 MB</text>
+<text x="1180" y="527" text-anchor="middle" class="num age" style="--age: #2b8026; --age-dark: #5dbe56">2026-12-26 13:20</text>
+<rect class="track" x="1284" y="519" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="519" width="80.0" height="8" rx="4"/>
+<text x="1426" y="527" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="553" y2="553"/>
+<text x="24" y="573" text-anchor="start">valid-nwb-file-to-array-sizes</text>
+<text x="300" y="573" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="573" text-anchor="start" class="list">valid-nwb-file-to-byte-weighted-structure</text>
+<text x="830" y="573" text-anchor="middle" class="num">17.3 GB</text>
+<text x="940" y="573" text-anchor="middle" class="num">17.3 GB</text>
+<text x="1050" y="573" text-anchor="middle" class="num">686 MB</text>
+<text x="1180" y="573" text-anchor="middle" class="num age" style="--age: #2a8027; --age-dark: #5cbf57">2026-12-26 13:33</text>
+<rect class="track" x="1284" y="565" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="565" width="80.0" height="8" rx="4"/>
+<text x="1426" y="573" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="583" y2="583"/>
+<text x="24" y="603" text-anchor="start">valid-nwb-file-to-byte-weighted-hill-numbers</text>
+<text x="300" y="603" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="603" text-anchor="start" class="list none">—</text>
+<text x="830" y="603" text-anchor="middle" class="num">91.5 MB</text>
+<text x="940" y="603" text-anchor="middle" class="num">151 MB</text>
+<text x="1050" y="603" text-anchor="middle" class="num">24.1 MB</text>
+<text x="1180" y="603" text-anchor="middle" class="num age" style="--age: #3d7e14; --age-dark: #6ebc48">2026-12-26 09:54</text>
+<rect class="track" x="1284" y="595" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="595" width="80.0" height="8" rx="4"/>
+<text x="1426" y="603" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="613" y2="613"/>
+<text x="24" y="633" text-anchor="start">valid-nwb-file-to-chunk-stats</text>
+<text x="300" y="633" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="633" text-anchor="start" class="list none">—</text>
+<text x="830" y="633" text-anchor="middle" class="num">59.4 MB</text>
+<text x="940" y="633" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="633" text-anchor="middle" class="num">8.12 MB</text>
+<text x="1180" y="633" text-anchor="middle" class="num age" style="--age: #3d7e13; --age-dark: #6fbc47">2026-12-26 09:45</text>
+<rect class="track" x="1284" y="625" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="625" width="80.0" height="8" rx="4"/>
+<text x="1426" y="633" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="643" y2="643"/>
+<text x="24" y="663" text-anchor="start">valid-nwb-file-to-cophenetic-index</text>
+<text x="300" y="663" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="663" text-anchor="start" class="list none">—</text>
+<text x="830" y="663" text-anchor="middle" class="num">11.8 MB</text>
+<text x="940" y="663" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="663" text-anchor="middle" class="num">5.76 MB</text>
+<text x="1180" y="663" text-anchor="middle" class="num age" style="--age: #397f19; --age-dark: #6abd4b">2026-12-26 10:41</text>
+<rect class="track" x="1284" y="655" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="655" width="80.0" height="8" rx="4"/>
+<text x="1426" y="663" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="673" y2="673"/>
+<text x="24" y="693" text-anchor="start">valid-nwb-file-to-number-of-datasets</text>
+<text x="300" y="693" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="693" text-anchor="start" class="list none">—</text>
+<text x="830" y="693" text-anchor="middle" class="num">11.5 MB</text>
+<text x="940" y="693" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="693" text-anchor="middle" class="num">5.66 MB</text>
+<text x="1180" y="693" text-anchor="middle" class="num age" style="--age: #3d7e14; --age-dark: #6ebc47">2026-12-26 09:50</text>
+<rect class="track" x="1284" y="685" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="685" width="80.0" height="8" rx="4"/>
+<text x="1426" y="693" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="703" y2="703"/>
+<text x="24" y="723" text-anchor="start">valid-nwb-file-to-number-of-groups</text>
+<text x="300" y="723" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="723" text-anchor="start" class="list none">—</text>
+<text x="830" y="723" text-anchor="middle" class="num">11.4 MB</text>
+<text x="940" y="723" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="723" text-anchor="middle" class="num">5.61 MB</text>
+<text x="1180" y="723" text-anchor="middle" class="num age" style="--age: #477d00; --age-dark: #79ba3d">2026-12-26 07:29</text>
+<rect class="track" x="1284" y="715" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="715" width="80.0" height="8" rx="4"/>
+<text x="1426" y="723" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="733" y2="733"/>
+<text x="24" y="753" text-anchor="start">valid-nwb-file-to-out-degrees</text>
+<text x="300" y="753" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="753" text-anchor="start" class="list none">—</text>
+<text x="830" y="753" text-anchor="middle" class="num">49.1 MB</text>
+<text x="940" y="753" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="753" text-anchor="middle" class="num">7.65 MB</text>
+<text x="1180" y="753" text-anchor="middle" class="num age" style="--age: #407e0f; --age-dark: #71bb45">2026-12-26 09:12</text>
+<rect class="track" x="1284" y="745" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="745" width="80.0" height="8" rx="4"/>
+<text x="1426" y="753" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="763" y2="763"/>
+<text x="24" y="783" text-anchor="start">valid-nwb-file-to-sackin-index</text>
+<text x="300" y="783" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="783" text-anchor="start" class="list none">—</text>
+<text x="830" y="783" text-anchor="middle" class="num">15.9 MB</text>
+<text x="940" y="783" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1050" y="783" text-anchor="middle" class="num">6.23 MB</text>
+<text x="1180" y="783" text-anchor="middle" class="num age" style="--age: #417e0d; --age-dark: #72bb44">2026-12-26 08:57</text>
+<rect class="track" x="1284" y="775" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="775" width="80.0" height="8" rx="4"/>
+<text x="1426" y="783" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="793" y2="793"/>
+<text x="24" y="813" text-anchor="start">qualifying-aind-content-ids</text>
+<text x="300" y="813" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="300" y="829" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="300" y="845" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="530" y="813" text-anchor="start" class="list none">—</text>
+<text x="830" y="813" text-anchor="middle" class="num">268 kB</text>
+<text x="940" y="813" text-anchor="middle" class="num">231 MB</text>
+<text x="1050" y="813" text-anchor="middle" class="num">128 kB</text>
+<text x="1180" y="813" text-anchor="middle" class="num age" style="--age: #497c00; --age-dark: #7cba3a">2026-12-26 06:49</text>
+<rect class="track" x="1284" y="805" width="80" height="8" rx="4"/>
+<rect class="bar" x="1284" y="805" width="80.0" height="8" rx="4"/>
+<text x="1426" y="813" text-anchor="end" class="num">100.0%</text>
+<line class="rule" x1="24" x2="1426" y1="855" y2="855"/>
+<text x="24" y="875" text-anchor="start">valid-nwb-file-to-byte-weighted-structure</text>
+<text x="300" y="875" text-anchor="start" class="list">valid-nwb-file-to-array-sizes</text>
+<text x="530" y="875" text-anchor="start" class="list none">—</text>
+<text x="830" y="875" text-anchor="middle" class="num">230 MB</text>
+<text x="940" y="875" text-anchor="middle" class="num">252 MB</text>
+<text x="1050" y="875" text-anchor="middle" class="num">34.7 MB</text>
+<text x="1180" y="875" text-anchor="middle" class="num age" style="--age: #a75100; --age-dark: #ee8700">2026-12-24 11:01</text>
+<text x="1355" y="875" text-anchor="middle" class="none">—</text>
+</svg>
