@@ -45,6 +45,7 @@ import argparse
 import base64
 import csv
 import datetime
+import http.client
 import itertools
 import json
 import math
@@ -268,7 +269,7 @@ def last_run_failed(repo: str, /) -> bool | None:
     try:
         with urllib.request.urlopen(request(f"{API}{path}"), timeout=20) as response:
             runs = json.load(response)["workflow_runs"]
-    except (OSError, ValueError) as error:
+    except (OSError, http.client.HTTPException, ValueError) as error:
         print(f"::warning::The update runs of {repo} could not be read, so a failed one is not shown: {error}")
         return None
     ended = [run["conclusion"] for run in runs if run["conclusion"] in FAILED | SUCCEEDED]

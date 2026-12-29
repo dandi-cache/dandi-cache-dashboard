@@ -46,6 +46,8 @@ jobs:
       - name: Email about caches that stopped updating
         id: email
         if: steps.draw.outputs.notice != ''
+        # The action waits up to 55 minutes for a mail server that asks it to, longer than the job has.
+        timeout-minutes: 5
         uses: dawidd6/action-send-mail@v24
         with:
           server_address: smtp.gmail.com
