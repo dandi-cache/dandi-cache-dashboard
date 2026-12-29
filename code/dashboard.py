@@ -17,6 +17,9 @@ other than the template. For each one:
 - `dist`: the bytes of the whole `dist` branch, which holds only what is published.
 - `updated`: when the `derivatives` branch last moved. The drawing colors it by its age when drawn, from
   green when just updated through amber to red once it is `STALE`.
+- `stale`: whether that is `STALE` or longer ago. A cache without a `derivatives` branch is new, not stale.
+- `last_run_failed`: whether the last `Update` run that ended on `main` failed. Cancelled and skipped runs are
+  passed over. The drawing lists every cache that is stale or whose last run failed above the table.
 - `progress`: the last `Progress: <recorded> of <candidates> candidates recorded` line that
   `run_incremental_update` writes to the run logs under `logs/` on the `derivatives` branch.
   A cache whose runs do not write one (an older library, or a cache that selects its own batch)
@@ -29,7 +32,9 @@ other than the template. For each one:
   of a list or of a large object are left out.
 
 Usage: `python3 code/dashboard.py --output <directory>`, which writes `dashboard.svg` and `dashboard.tsv`
-(lists joined by commas), or `python3 code/dashboard.py --mermaid` for the README's diagram of the inputs.
+(lists joined by commas). With `--previous <the last dashboard.tsv>` and `--notice <file>` it also writes a text
+about the caches that have become stale since, which the workflow emails.
+`python3 code/dashboard.py --mermaid` prints the README's diagram of the inputs instead.
 
 The rows are ordered by their sourcedata: by the longest chain of inputs from the archive, then by where
 a cache's inputs sit, which is about how the diagram reads, left to right and then top to bottom.
@@ -69,6 +74,8 @@ RUN_LOG = re.compile(r"^logs/[a-z_]+_\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z\.log$"
 STORE_ARRAY = re.compile(r"^(derivatives/.+\.zarr)/stream/zarr\.json$")
 #: How many of the newest run logs to search for a progress line before giving up.
 LOGS_TO_SEARCH = 5
+#: How an `Update` run ends when it did not do its work. A run cancelled by hand or skipped says nothing.
+FAILED, SUCCEEDED = {"failure", "timed_out", "startup_failure"}, {"success"}
 #: Seconds to wait before each retry of a request GitHub failed to answer; one 502 used to end a run.
 RETRY_DELAYS = (5, 20, 60)
 #: How much of a published output, still compressed, to read for its example record; the whole can be 35 MB.
@@ -253,6 +260,19 @@ def example(repo: str, sha: str, blobs: list[dict], /) -> str | None:
     return example_text(next(filter(has_value, records), records[0])) if records else None
 
 
+def last_run_failed(repo: str, /) -> bool:
+    """Whether the last `Update` run on `main` that either succeeded or failed is one that failed."""
+    path = f"/repos/{ORGANIZATION}/{repo}/actions/workflows/update.yml/runs?branch=main&status=completed&per_page=20"
+    try:
+        listing = get(path) or {"workflow_runs": []}
+    except urllib.error.HTTPError as error:
+        # The rest of the table does not depend on this, so it must not end the whole run.
+        print(f"::warning::The update runs of {repo} could not be read, so a failed one is not shown: {error}")
+        return False
+    conclusions = (run["conclusion"] for run in listing["workflow_runs"])
+    return next((conclusion for conclusion in conclusions if conclusion in FAILED | SUCCEEDED), None) in FAILED
+
+
 def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
     """One row of the table."""
     row = {
@@ -263,6 +283,7 @@ def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
         "derivatives_files": None,
         "dist_bytes": None,
         "updated": None,
+        "last_run_failed": last_run_failed(repo),
         "recorded": None,
         "candidates": None,
         "truncated": False,
@@ -367,6 +388,44 @@ def staleness(timestamp: str | None, now: datetime.datetime, /) -> float | None:
     return None if timestamp is None else min(max((now - moment(timestamp)) / STALE, 0.0), 1.0)
 
 
+def is_stale(row: dict, now: datetime.datetime, /) -> bool:
+    return row["updated"] is not None and now - moment(row["updated"]) >= STALE
+
+
+def attention(row: dict, now: datetime.datetime, /) -> str | None:
+    """What is wrong with a cache, in a few words, or `None`."""
+    problems = ["last update failed"] if row["last_run_failed"] else []
+    if row["stale"]:
+        problems.append(f"no update for {(now - moment(row['updated'])).days} days")
+    return " and ".join(problems) or None
+
+
+def stale_notice(rows: list[dict], known: set[str], now: datetime.datetime, /) -> str | None:
+    """The email about the stale caches that are not `known` yet, or `None` if there is none.
+
+    A failed run is not reported here, since the cache's own workflow already sends an email for it.
+    """
+    entries = [
+        f"{row['cache']}: {attention(row, now)} (last updated {updated_text(row['updated'])} UTC)\n"
+        f"https://github.com/{ORGANIZATION}/{row['cache']}/actions/workflows/update.yml"
+        for row in rows
+        if row["stale"] and row["cache"] not in known
+    ]
+    if not entries:
+        return None
+    opening = f"These caches have had no update for {STALE.days} days or more:"
+    closing = "Each cache is reported once, and again only if it recovers and then stops once more."
+    return "\n\n".join([opening, *entries, closing]) + "\n"
+
+
+def known_stale(path: pathlib.Path, /) -> set[str]:
+    """The caches that were already stale in an earlier `dashboard.tsv`, or none if there is no such file."""
+    if not path.is_file():
+        return set()
+    with path.open(newline="") as stream:
+        return {row["cache"] for row in csv.DictReader(stream, delimiter="\t") if row.get("stale") == "True"}
+
+
 def oklch(lightness: float, chroma: float, hue: float, /) -> str:
     """An OKLCH color as sRGB hex, clipping a channel that falls outside the gamut."""
     a, b = chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
@@ -457,7 +516,10 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
     ]
     records = [example_lines(row["example"] or "") for row in rows]
     heights = [ROW + LINE * (count - 1 + len(record)) for count, record in zip(columns, records)]
-    bottom = TOP + sum(heights)
+    alerts = [f"{row['cache']}: {problem}" for row in rows if (problem := attention(row, now)) is not None]
+    # The lines above the table that name the caches needing attention push the whole table down.
+    table_top = TOP + (LINE * (len(alerts) + 1) if alerts else 0)
+    bottom = table_top + sum(heights)
     height = bottom + 40
     lines = [
         (
@@ -484,18 +546,22 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
             f'<text class="updated" x="{NAME_X + 216}" y="{height - 16}">'
             "Processed end to end, through every cache upstream of it</text>",
         ]
+    if alerts:
+        lines.append(f'<text class="head" x="{NAME_X}" y="{TOP - 20}">Needs attention</text>')
+        # At the far end of the age scale, so they are drawn in the same red as a stale date.
+        lines += [cell(NAME_X, TOP - 20 + LINE * line, text, age=1.0) for line, text in enumerate(alerts, 1)]
     lines += [
-        f'<text class="head" x="{NAME_X}" y="{TOP - 12}">Cache and an example record</text>',
-        f'<text class="head" x="{SOURCE_X}" y="{TOP - 12}">Sourcedata</text>',
-        f'<text class="head" x="{USED_BY_X}" y="{TOP - 12}">Used by</text>',
-        f'<text class="head" x="{DATA_X}" y="{TOP - 12}" text-anchor="middle">data</text>',
-        f'<text class="head" x="{FILES_X}" y="{TOP - 12}" text-anchor="middle">on disk</text>',
-        f'<text class="head" x="{DIST_X}" y="{TOP - 12}" text-anchor="middle">dist</text>',
-        f'<text class="head" x="{UPDATED_X}" y="{TOP - 12}" text-anchor="middle">Cache last updated (UTC)</text>',
-        f'<text class="head" x="{PROCESSED_X}" y="{TOP - 12}" text-anchor="middle">Processed</text>',
-        f'<line class="rule" x1="{NAME_X}" x2="{PERCENT_X}" y1="{TOP - 6}" y2="{TOP - 6}"/>',
+        f'<text class="head" x="{NAME_X}" y="{table_top - 12}">Cache and an example record</text>',
+        f'<text class="head" x="{SOURCE_X}" y="{table_top - 12}">Sourcedata</text>',
+        f'<text class="head" x="{USED_BY_X}" y="{table_top - 12}">Used by</text>',
+        f'<text class="head" x="{DATA_X}" y="{table_top - 12}" text-anchor="middle">data</text>',
+        f'<text class="head" x="{FILES_X}" y="{table_top - 12}" text-anchor="middle">on disk</text>',
+        f'<text class="head" x="{DIST_X}" y="{table_top - 12}" text-anchor="middle">dist</text>',
+        f'<text class="head" x="{UPDATED_X}" y="{table_top - 12}" text-anchor="middle">Cache last updated (UTC)</text>',
+        f'<text class="head" x="{PROCESSED_X}" y="{table_top - 12}" text-anchor="middle">Processed</text>',
+        f'<line class="rule" x1="{NAME_X}" x2="{PERCENT_X}" y1="{table_top - 6}" y2="{table_top - 6}"/>',
     ]
-    top = TOP
+    top = table_top
     for index, (row, row_height, count, record) in enumerate(zip(rows, heights, columns, records)):
         baseline = top + 19
         top += row_height
@@ -529,6 +595,8 @@ def write_tsv(rows: list[dict], path: pathlib.Path, /) -> None:
         "derivatives_files",
         "dist_bytes",
         "updated",
+        "stale",
+        "last_run_failed",
         "recorded",
         "candidates",
         "end_to_end",
@@ -589,11 +657,17 @@ def mermaid(graph: dict[str, list[str]], /) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--output", type=pathlib.Path, help="Where to write the SVG and the TSV.")
+    parser.add_argument("--previous", type=pathlib.Path, help="The last `dashboard.tsv`, to tell what is newly stale.")
+    parser.add_argument(
+        "--notice", type=pathlib.Path, help="Where to write the email about newly stale caches, if any."
+    )
     parser.add_argument("--mermaid", action="store_true", help="Print the diagram of the inputs instead.")
     parser.add_argument("--cache", action="append", help="Only these caches (for trying it out); repeatable.")
     arguments = parser.parse_args()
     if not arguments.mermaid and arguments.output is None:
         parser.error("one of --output or --mermaid is required")
+    if (arguments.previous is None) != (arguments.notice is None):
+        parser.error("--previous and --notice go together")
 
     graph = layered({name: inputs(name) or [] for name in arguments.cache} if arguments.cache else caches())
     if arguments.mermaid:
@@ -605,10 +679,16 @@ def main() -> int:
         rows.append(describe(name, sources, sorted(user for user, used in graph.items() if name in used)))
     add_end_to_end(rows)
     now = datetime.datetime.now(datetime.timezone.utc)
+    for row in rows:
+        row["stale"] = is_stale(row, now)
 
     arguments.output.mkdir(parents=True, exist_ok=True)
     (arguments.output / "dashboard.svg").write_text(draw(rows, now))
     write_tsv(rows, arguments.output / "dashboard.tsv")
+    if arguments.notice is not None:
+        notice = stale_notice(rows, known_stale(arguments.previous), now)
+        if notice is not None:
+            arguments.notice.write_text(notice)
     for row in rows:
         if row["truncated"]:
             print(f"::warning::The tree of {row['cache']} was truncated, so its sizes are a lower bound.")

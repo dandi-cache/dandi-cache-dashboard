@@ -14,6 +14,12 @@ Sizes are in decimal units: 1 kB is 1000 bytes and 1 GB is 10⁹ bytes.
 - **Processed**: how many of the cache's candidates are recorded, from the `Progress:` line the last run wrote to its log under `logs/`. A dash means the latest runs did not write one: the cache predates that line in `dandi-cache-utils`, or it selects its own batch.
   Under it, in orange, a cache whose sourcedata is itself not fully processed shows how far it is end to end: its own fraction times that of every cache upstream of it that reports one. A cache done with half-done sourcedata stands at half. A cache upstream that reports no fraction counts as whole.
 
+## Caches that need attention
+
+Above the table, in red, are the caches whose last `Update` run on `main` failed and those with no update for three days or more. Nothing is drawn there when there are none. The TSV has the same in its `last_run_failed` and `stale` columns.
+
+A cache that stops updating is also emailed about once, by the workflow, and again only if it recovers and then stops once more. This catches what no failure email reports, such as a schedule GitHub has turned off or runs that are always cancelled. A failed run is not emailed about from here, because the cache's own workflow already does that.
+
 ## Row order
 
 The rows are ordered by their sourcedata: first by the longest chain of inputs from the DANDI archive, which is the diagram's column, then by where a cache's inputs sit among the rows above, so caches built from the same sources sit together. That is about how the diagram reads, left to right and then top to bottom, though Mermaid can reorder a column to uncross its arrows.

@@ -2,6 +2,10 @@ name: Dashboard
 
 # Draws the table of every cache and publishes it to the `dashboard` branch, which the README embeds.
 # The branch holds a single commit that every run replaces, so it keeps no history of its own.
+#
+# It also emails once when a cache has had no update for three days, compared with the last published table.
+# A failed update is not emailed from here, since each cache's own workflow does that. Needs the MAIL_USERNAME
+# and MAIL_PASSWORD secrets, the login the email is sent with.
 
 on:
   schedule:
@@ -13,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: dashboard
@@ -27,9 +32,19 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Draw the dashboard
+        id: draw
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 code/dashboard.py --output "${RUNNER_TEMP}/dashboard"
+        run: |
+          # Without a published table yet, every stale cache counts as new.
+          if git fetch -q --depth 1 origin dashboard; then
+            git show FETCH_HEAD:dashboard.tsv > "${RUNNER_TEMP}/previous.tsv"
+          fi
+          python3 code/dashboard.py --output "${RUNNER_TEMP}/dashboard" \
+            --previous "${RUNNER_TEMP}/previous.tsv" --notice "${RUNNER_TEMP}/notice.txt"
+          if [ -f "${RUNNER_TEMP}/notice.txt" ]; then
+            echo "notice=${RUNNER_TEMP}/notice.txt" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish to the dashboard branch
         env:
@@ -42,3 +57,17 @@ jobs:
           git add dashboard.svg dashboard.tsv
           git commit -q -m "Draw the dashboard"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dashboard
+
+      # After publishing, so that a problem with the mail login never holds back the table.
+      - name: Email about caches that stopped updating
+        if: steps.draw.outputs.notice != ''
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "DANDI Cache: a cache has stopped updating"
+          to: cody.c.baker.phd@gmail.com
+          from: DANDI Cache <dandi-cache@users.noreply.github.com>
+          body: file://${{ steps.draw.outputs.notice }}
