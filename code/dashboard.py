@@ -24,6 +24,9 @@ other than the template. For each one:
 - `end_to_end`: how much of the whole chain from the archive the cache has covered: its own fraction
   times that of each cache upstream of it that reports one, so a cache done with its sourcedata while
   that sourcedata is half done stands at half. Given only when it differs from the cache's own.
+- `example`: one record of the output named after the cache, as published on the `dist` branch, shortened to
+  show its structure: decimals are rounded, and an ellipsis marks where a long string is cut or where items
+  of a list or of a large object are left out.
 
 Usage: `python3 code/dashboard.py --output <directory>`, which writes `dashboard.svg` and `dashboard.tsv`
 (lists joined by commas), or `python3 code/dashboard.py --mermaid` for the README's diagram of the inputs.
@@ -37,16 +40,19 @@ import argparse
 import base64
 import csv
 import datetime
+import itertools
 import json
 import math
 import os
 import pathlib
 import re
 import sys
+import textwrap
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from xml.sax.saxutils import escape
 
 import tomllib
@@ -65,6 +71,13 @@ STORE_ARRAY = re.compile(r"^(derivatives/.+\.zarr)/stream/zarr\.json$")
 LOGS_TO_SEARCH = 5
 #: Seconds to wait before each retry of a request GitHub failed to answer; one 502 used to end a run.
 RETRY_DELAYS = (5, 20, 60)
+#: How much of a published output, still compressed, to read for its example record; the whole can be 35 MB.
+EXAMPLE_BYTES = 64 * 1024
+#: An example is shortened until it takes at most this many lines of this many characters. That many characters
+#: must fit between `NAME_X` and `PERCENT_X` in the 11 px type of `.record`.
+EXAMPLE_LINES, EXAMPLE_WIDTH = 2, 200
+#: In an example, a string longer than the first is cut to the second.
+LONG_STRING, CUT_STRING = 32, 16
 
 
 def request(url: str, /) -> urllib.request.Request:
@@ -171,6 +184,75 @@ def derivatives_bytes(repo: str, sha: str, blobs: list[dict], /) -> tuple[int, i
     return data, sum(entry["size"] for entry in files)
 
 
+def first_records(compressed: bytes, /) -> list:
+    """The whole records in the first bytes of a gzip-compressed JSON Lines file."""
+    decompressor = zlib.decompressobj(wbits=31)
+    text = decompressor.decompress(compressed)
+    if not decompressor.eof:
+        text = text[: text.rfind(b"\n") + 1]
+    # A Zarr store's last chunk is padded with newlines, which are stripped before they become empty lines.
+    return [json.loads(line) for line in text.strip().split(b"\n") if line]
+
+
+def has_value(record: object, /) -> bool:
+    """Whether a record, `{key: value}` or a bare value, holds more than a null or something empty."""
+    values = record.values() if isinstance(record, dict) else [record]
+    return any(value not in (None, {}, [], "") for value in values)
+
+
+def abridge(value: object, entries: int, /) -> str:
+    """A value as JSON with its long strings cut, floats rounded, and all but the first items left out.
+
+    A list keeps one item and an object `entries` of them, at every level, with an ellipsis for the rest.
+    """
+    if isinstance(value, dict):
+        kept = itertools.islice(value.items(), entries)
+        shown = [f"{abridge(key, entries)}: {abridge(item, entries)}" for key, item in kept]
+        return "{" + ", ".join(shown + ["…"] * (len(value) > entries)) + "}"
+    if isinstance(value, list):
+        shown = [abridge(item, entries) for item in value[:1]]
+        return "[" + ", ".join(shown + ["…"] * (len(value) > 1)) + "]"
+    if isinstance(value, str) and len(value) > LONG_STRING:
+        value = f"{value[:CUT_STRING]}…"
+    elif isinstance(value, float):
+        value = float(f"{value:.4g}")
+    return json.dumps(value, ensure_ascii=False)
+
+
+def example_lines(text: str, /) -> list[str]:
+    """An example as the lines it is drawn on, broken at spaces."""
+    return textwrap.wrap(text, EXAMPLE_WIDTH, break_long_words=False, break_on_hyphens=False)
+
+
+def example_text(record: object, /) -> str:
+    """A record on one line, with as many entries of its objects as fit in the lines an example may take."""
+    # An entry takes more than one character, so an object with more entries than this could not fit whole.
+    for entries in range(EXAMPLE_LINES * EXAMPLE_WIDTH, -1, -1):
+        text = abridge(record, entries)
+        if len(example_lines(text)) <= EXAMPLE_LINES:
+            break
+    return text
+
+
+def example(repo: str, sha: str, blobs: list[dict], /) -> str | None:
+    """A shortened record of the published output named after the cache, or `None` if there is none that can be read."""
+    output = f"derivatives/{repo.replace('-', '_')}"
+    published = {entry["path"] for entry in blobs}
+    # A large output is published as a Zarr store, whose first chunk is compressed in the same way.
+    path = next((path for path in (f"{output}.jsonl.gz", f"{output}.zarr/stream/c/0") if path in published), None)
+    if path is None:
+        return None
+    with open_url(f"{RAW}/{ORGANIZATION}/{repo}/{sha}/{path}") as response:
+        compressed = response.read(EXAMPLE_BYTES)
+    # The example only illustrates, so an output that is not gzip or not JSON Lines must not end the whole run.
+    try:
+        records = first_records(compressed)
+    except (zlib.error, ValueError) as error:
+        print(f"::warning::{path} of {repo} could not be decoded, so it has no example: {error}")
+        return None
+    return example_text(next(filter(has_value, records), records[0])) if records else None
+
+
 def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
     """One row of the table."""
     row = {
@@ -184,6 +266,7 @@ def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
         "recorded": None,
         "candidates": None,
         "truncated": False,
+        "example": None,
     }
     derivatives = branch(repo, "derivatives")
     if derivatives is not None:
@@ -197,8 +280,10 @@ def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
             row["recorded"], row["candidates"] = found
     dist = branch(repo, "dist")
     if dist is not None:
-        blobs, truncated = tree(repo, dist["commit"]["sha"])
+        sha = dist["commit"]["sha"]
+        blobs, truncated = tree(repo, sha)
         row["dist_bytes"] = sum(entry["size"] for entry in blobs)
+        row["example"] = example(repo, sha, blobs)
         row["truncated"] |= truncated
     return row
 
@@ -208,7 +293,7 @@ def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
 # ------------------------------------------------------------------------------------------------
 
 WIDTH = 1450
-#: A row's height when each of its cells is one line, and what each further line of a list adds.
+#: A row's height when each of its cells is one line, and what each further line of a list or an example adds.
 ROW, LINE = 30, 16
 TOP = 44
 #: Column anchors: the names from the left, the other columns and their titles centered.
@@ -241,6 +326,8 @@ STYLE = """
   .surface { fill: var(--surface); }
   .updated { fill: var(--text-secondary); font-size: 12px; }
   .list { fill: var(--text-secondary); font-size: 12px; }
+  .record { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--text-secondary);
+            font-size: 11px; }
   .head { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
   .num { font-variant-numeric: tabular-nums; }
   .none { fill: var(--muted); }
@@ -302,10 +389,17 @@ def cell(
     anchor: str = "start",
     numeric: bool = False,
     listed: bool = False,
+    record: bool = False,
     age: float | None = None,
 ) -> str:
     """One table cell; a missing value, a dash, is drawn muted, and one with an `age` from green to red."""
-    flags = (("num", numeric), ("list", listed), ("none", value in ("—", ARCHIVE)), ("age", age is not None))
+    flags = (
+        ("num", numeric),
+        ("list", listed),
+        ("record", record),
+        ("none", value in ("—", ARCHIVE)),
+        ("age", age is not None),
+    )
     classes = " ".join(name for name, on in flags if on)
     attribute = f' class="{classes}"' if classes else ""
     if age is not None:
@@ -357,11 +451,12 @@ def add_end_to_end(rows: list[dict], /) -> None:
 
 
 def draw(rows: list[dict], now: datetime.datetime, /) -> str:
-    heights = [
-        ROW
-        + LINE * (max(len(row["sourcedata"]), len(row["used_by"]), 2 if row.get("end_to_end") is not None else 1) - 1)
-        for row in rows
+    # The lines the columns take, under which a row's example runs across all of them.
+    columns = [
+        max(len(row["sourcedata"]), len(row["used_by"]), 2 if row.get("end_to_end") is not None else 1) for row in rows
     ]
+    records = [example_lines(row["example"] or "") for row in rows]
+    heights = [ROW + LINE * (count - 1 + len(record)) for count, record in zip(columns, records)]
     bottom = TOP + sum(heights)
     height = bottom + 40
     lines = [
@@ -371,7 +466,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
         ),
         '<title id="title">DANDI caches</title>',
         (
-            f'<desc id="desc">Sources, size, last update and progress of {len(rows)} DANDI caches. '
+            f'<desc id="desc">Sources, size, last update, progress and an example record of {len(rows)} DANDI caches. '
             f"Updated {now:%Y-%m-%d %H:%M} UTC.</desc>"
         ),
         f"<style>{STYLE}</style>",
@@ -390,7 +485,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
             "Processed end to end, through every cache upstream of it</text>",
         ]
     lines += [
-        f'<text class="head" x="{NAME_X}" y="{TOP - 12}">Cache</text>',
+        f'<text class="head" x="{NAME_X}" y="{TOP - 12}">Cache and an example record</text>',
         f'<text class="head" x="{SOURCE_X}" y="{TOP - 12}">Sourcedata</text>',
         f'<text class="head" x="{USED_BY_X}" y="{TOP - 12}">Used by</text>',
         f'<text class="head" x="{DATA_X}" y="{TOP - 12}" text-anchor="middle">data</text>',
@@ -401,7 +496,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
         f'<line class="rule" x1="{NAME_X}" x2="{PERCENT_X}" y1="{TOP - 6}" y2="{TOP - 6}"/>',
     ]
     top = TOP
-    for index, (row, row_height) in enumerate(zip(rows, heights)):
+    for index, (row, row_height, count, record) in enumerate(zip(rows, heights, columns, records)):
         baseline = top + 19
         top += row_height
         lines.append(cell(NAME_X, baseline, row["cache"]))
@@ -418,6 +513,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
                 lines += meter(baseline + LINE, row["end_to_end"], "whole")
         else:
             lines.append(cell(PROCESSED_X, baseline, "—", "middle"))
+        lines += [cell(NAME_X, baseline + LINE * line, text, record=True) for line, text in enumerate(record, count)]
         if index < len(rows) - 1:
             lines.append(f'<line class="rule" x1="{NAME_X}" x2="{PERCENT_X}" y1="{top - 1}" y2="{top - 1}"/>')
     lines.append("</svg>")
@@ -437,6 +533,7 @@ def write_tsv(rows: list[dict], path: pathlib.Path, /) -> None:
         "candidates",
         "end_to_end",
         "truncated",
+        "example",
     ]
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t", lineterminator="\n")
