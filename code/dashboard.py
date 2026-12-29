@@ -316,15 +316,15 @@ def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
 # Drawing
 # ------------------------------------------------------------------------------------------------
 
-WIDTH = 1450
+WIDTH = 1480
 #: A row's height when each of its cells is one line, and what each further line of a list or an example adds.
 ROW, LINE = 30, 16
 TOP = 44
 #: Column anchors: the names from the left, the other columns and their titles centered.
-NAME_X, SOURCE_X, USED_BY_X = 24, 300, 530
-DATA_X, FILES_X, DIST_X, UPDATED_X = 830, 940, 1050, 1180
+NAME_X, SOURCE_X, USED_BY_X = 24, 330, 560
+DATA_X, FILES_X, DIST_X, UPDATED_X = 860, 970, 1080, 1210
 #: The bar from its left edge and the percentage right-aligned, under a title centered on both.
-BAR_X, BAR_WIDTH, PERCENT_X = 1284, 80, 1426
+BAR_X, BAR_WIDTH, PERCENT_X = 1314, 80, 1456
 PROCESSED_X = (BAR_X + PERCENT_X) // 2
 #: What reads the DANDI archive itself rather than another cache.
 ARCHIVE = "DANDI archive"
