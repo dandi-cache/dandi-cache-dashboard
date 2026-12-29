@@ -18,7 +18,9 @@ Sizes are in decimal units: 1 kB is 1000 bytes and 1 GB is 10⁹ bytes.
 
 Above the table, in red, are the caches whose last `Update` run on `main` failed and those with no update for three days or more. Nothing is drawn there when there are none. The TSV has the same in its `last_run_failed` and `stale` columns.
 
-A cache that stops updating is also emailed about once, by the workflow, and again only if it recovers and then stops once more. This catches what no failure email reports, such as a schedule GitHub has turned off or runs that are always cancelled. A failed run is not emailed about from here, because the cache's own workflow already does that.
+A cache that stops updating is also emailed about once, by the workflow, and again only if it recovers and then stops once more. This catches what no failure email reports: a schedule GitHub has turned off, runs that are always cancelled, or runs that fail before their job starts. An ordinary failed run is not emailed about from here, because the cache's own workflow does that.
+
+GitHub does not say which runs were tests, so a failed run in testing mode is listed too, until the next run.
 
 ## Row order
 

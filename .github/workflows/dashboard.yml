@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 concurrency:
   group: dashboard
@@ -36,30 +35,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Without a published table yet, every stale cache counts as new.
-          if git fetch -q --depth 1 origin dashboard; then
-            git show FETCH_HEAD:dashboard.tsv > "${RUNNER_TEMP}/previous.tsv"
-          fi
+          git fetch -q --depth 1 origin dashboard
+          git show FETCH_HEAD:dashboard.tsv > "${RUNNER_TEMP}/previous.tsv"
           python3 code/dashboard.py --output "${RUNNER_TEMP}/dashboard" \
             --previous "${RUNNER_TEMP}/previous.tsv" --notice "${RUNNER_TEMP}/notice.txt"
           if [ -f "${RUNNER_TEMP}/notice.txt" ]; then
             echo "notice=${RUNNER_TEMP}/notice.txt" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish to the dashboard branch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: ${{ runner.temp }}/dashboard
-        run: |
-          git init -q -b dashboard
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard.svg dashboard.tsv
-          git commit -q -m "Draw the dashboard"
-          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dashboard
-
-      # After publishing, so that a problem with the mail login never holds back the table.
       - name: Email about caches that stopped updating
+        id: email
         if: steps.draw.outputs.notice != ''
         uses: dawidd6/action-send-mail@v24
         with:
@@ -71,3 +56,22 @@ jobs:
           to: cody.c.baker.phd@gmail.com
           from: DANDI Cache <dandi-cache@users.noreply.github.com>
           body: file://${{ steps.draw.outputs.notice }}
+
+      # Also when the email could not be sent, which must not hold back the drawing. The published TSV records
+      # which caches were reported, so it stays as it was then, and the next run tries the email again.
+      - name: Publish to the dashboard branch
+        if: ${{ !cancelled() && steps.draw.outcome == 'success' }}
+        env:
+          EMAIL: ${{ steps.email.outcome }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ${{ runner.temp }}/dashboard
+        run: |
+          if [ "$EMAIL" = failure ]; then
+            cp "${RUNNER_TEMP}/previous.tsv" dashboard.tsv
+          fi
+          git init -q -b dashboard
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard.svg dashboard.tsv
+          git commit -q -m "Draw the dashboard"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dashboard

@@ -260,17 +260,19 @@ def example(repo: str, sha: str, blobs: list[dict], /) -> str | None:
     return example_text(next(filter(has_value, records), records[0])) if records else None
 
 
-def last_run_failed(repo: str, /) -> bool:
-    """Whether the last `Update` run on `main` that either succeeded or failed is one that failed."""
+def last_run_failed(repo: str, /) -> bool | None:
+    """Whether the last `Update` run on `main` that succeeded or failed is one that failed, or `None` if unknown."""
     path = f"/repos/{ORGANIZATION}/{repo}/actions/workflows/update.yml/runs?branch=main&status=completed&per_page=20"
+    # Asked once, without the retries of `open_url`: the rest of the table does not depend on it, so an outage
+    # of the Actions API must neither end the run nor use up its time.
     try:
-        listing = get(path) or {"workflow_runs": []}
-    except urllib.error.HTTPError as error:
-        # The rest of the table does not depend on this, so it must not end the whole run.
+        with urllib.request.urlopen(request(f"{API}{path}"), timeout=20) as response:
+            runs = json.load(response)["workflow_runs"]
+    except (OSError, ValueError) as error:
         print(f"::warning::The update runs of {repo} could not be read, so a failed one is not shown: {error}")
-        return False
-    conclusions = (run["conclusion"] for run in listing["workflow_runs"])
-    return next((conclusion for conclusion in conclusions if conclusion in FAILED | SUCCEEDED), None) in FAILED
+        return None
+    ended = [run["conclusion"] for run in runs if run["conclusion"] in FAILED | SUCCEEDED]
+    return ended[0] in FAILED if ended else None
 
 
 def describe(repo: str, sourcedata: list[str], used_by: list[str], /) -> dict:
@@ -403,7 +405,7 @@ def attention(row: dict, now: datetime.datetime, /) -> str | None:
 def stale_notice(rows: list[dict], known: set[str], now: datetime.datetime, /) -> str | None:
     """The email about the stale caches that are not `known` yet, or `None` if there is none.
 
-    A failed run is not reported here, since the cache's own workflow already sends an email for it.
+    A failed run alone is not reported here, since the cache's own workflow sends an email for it.
     """
     entries = [
         f"{row['cache']}: {attention(row, now)} (last updated {updated_text(row['updated'])} UTC)\n"
@@ -529,7 +531,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
         '<title id="title">DANDI caches</title>',
         (
             f'<desc id="desc">Sources, size, last update, progress and an example record of {len(rows)} DANDI caches. '
-            f"Updated {now:%Y-%m-%d %H:%M} UTC.</desc>"
+            f"{len(alerts)} need attention. Updated {now:%Y-%m-%d %H:%M} UTC.</desc>"
         ),
         f"<style>{STYLE}</style>",
         f'<rect class="surface" width="{WIDTH}" height="{height}" rx="8"/>',
