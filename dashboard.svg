@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1294" viewBox="0 0 1480 1294" role="img" aria-labelledby="title desc">
+<title id="title">DANDI caches</title>
+<desc id="desc">Sources, size, last update, progress and an example record of 19 DANDI caches. 0 need attention. Updated 2027-01-02 07:54 UTC.</desc>
+<style>
+  svg { --surface: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+        --grid: #e1e0d9; --track: #ecebe6; --series: #2a78d6;
+        --whole: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+          --grid: #2c2c2a; --track: #2c2c2a; --series: #3987e5;
+          --whole: #d95926; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         fill: var(--text-primary); font-size: 13px; }
+  .surface { fill: var(--surface); }
+  .updated { fill: var(--text-secondary); font-size: 12px; }
+  .list { fill: var(--text-secondary); font-size: 12px; }
+  .record { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--text-secondary);
+            font-size: 11px; }
+  .head { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .num { font-variant-numeric: tabular-nums; }
+  .none { fill: var(--muted); }
+  .rule { stroke: var(--grid); stroke-width: 1; }
+  .track { fill: var(--track); }
+  .bar { fill: var(--series); }
+  .whole { fill: var(--whole); }
+  .age { fill: var(--age); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .age { fill: var(--age-dark); } }
+</style>
+<rect class="surface" width="1480" height="1294" rx="8"/>
+<text class="updated" x="1456" y="1278" text-anchor="end">Table last updated: 2027-01-02 07:54 UTC</text>
+<rect class="bar" x="24" y="1269" width="10" height="10" rx="2"/>
+<text class="updated" x="40" y="1278">Processed of its sourcedata</text>
+<text class="head" x="24" y="32">Cache and an example record</text>
+<text class="head" x="330" y="32">Sourcedata</text>
+<text class="head" x="560" y="32">Used by</text>
+<text class="head" x="860" y="32" text-anchor="middle">data</text>
+<text class="head" x="970" y="32" text-anchor="middle">on disk</text>
+<text class="head" x="1080" y="32" text-anchor="middle">dist</text>
+<text class="head" x="1210" y="32" text-anchor="middle">Cache last updated (UTC)</text>
+<text class="head" x="1385" y="32" text-anchor="middle">Processed</text>
+<line class="rule" x1="24" x2="1456" y1="38" y2="38"/>
+<text x="24" y="63" text-anchor="start">content-id-to-dandiset-paths</text>
+<text x="330" y="63" text-anchor="start" class="list none">DANDI archive</text>
+<text x="560" y="63" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="860" y="63" text-anchor="middle" class="num">184 MB</text>
+<text x="970" y="63" text-anchor="middle" class="num">320 MB</text>
+<text x="1080" y="63" text-anchor="middle" class="num">35.1 MB</text>
+<text x="1210" y="63" text-anchor="middle" class="num age" style="--age: #2d8024; --age-dark: #5fbe54">2027-01-02 05:52</text>
+<text x="1385" y="63" text-anchor="middle" class="none">—</text>
+<text x="24" y="79" text-anchor="start" class="record">{"00001b67-3841-4e…": {"000571": ["sub-c03/ses-chro…"]}}</text>
+<line class="rule" x1="24" x2="1456" y1="89" y2="89"/>
+<text x="24" y="109" text-anchor="start">dandiset-id-to-number-of-assets</text>
+<text x="330" y="109" text-anchor="start" class="list none">DANDI archive</text>
+<text x="560" y="109" text-anchor="start" class="list none">—</text>
+<text x="860" y="109" text-anchor="middle" class="num">2.74 MB</text>
+<text x="970" y="109" text-anchor="middle" class="num">160 MB</text>
+<text x="1080" y="109" text-anchor="middle" class="num">7.77 kB</text>
+<text x="1210" y="109" text-anchor="middle" class="num age" style="--age: #2b8025; --age-dark: #5dbe55">2027-01-02 06:09</text>
+<rect class="track" x="1314" y="101" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="101" width="80.0" height="8" rx="4"/>
+<text x="1456" y="109" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="125" text-anchor="start" class="record">{"000003": 101}</text>
+<line class="rule" x1="24" x2="1456" y1="135" y2="135"/>
+<text x="24" y="155" text-anchor="start">dandiset-id-to-title</text>
+<text x="330" y="155" text-anchor="start" class="list none">DANDI archive</text>
+<text x="560" y="155" text-anchor="start" class="list none">—</text>
+<text x="860" y="155" text-anchor="middle" class="num">2.80 MB</text>
+<text x="970" y="155" text-anchor="middle" class="num">160 MB</text>
+<text x="1080" y="155" text-anchor="middle" class="num">31.3 kB</text>
+<text x="1210" y="155" text-anchor="middle" class="num age" style="--age: #2d8024; --age-dark: #5fbe55">2027-01-02 05:55</text>
+<rect class="track" x="1314" y="147" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="147" width="80.0" height="8" rx="4"/>
+<text x="1456" y="155" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="171" text-anchor="start" class="record">{"000003": "Physiological Pr…"}</text>
+<line class="rule" x1="24" x2="1456" y1="181" y2="181"/>
+<text x="24" y="201" text-anchor="start">content-id-to-usage-dandiset-path</text>
+<text x="330" y="201" text-anchor="start" class="list">content-id-to-dandiset-paths</text>
+<text x="560" y="201" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="560" y="217" text-anchor="start" class="list">dandiset-id-to-total-size</text>
+<text x="560" y="233" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="560" y="249" text-anchor="start" class="list">usage-dandiset-path-to-asset-size</text>
+<text x="860" y="201" text-anchor="middle" class="num">151 MB</text>
+<text x="970" y="201" text-anchor="middle" class="num">242 MB</text>
+<text x="1080" y="201" text-anchor="middle" class="num">35.5 MB</text>
+<text x="1210" y="201" text-anchor="middle" class="num age" style="--age: #258129; --age-dark: #58bf59">2027-01-02 07:05</text>
+<text x="1385" y="201" text-anchor="middle" class="none">—</text>
+<text x="24" y="265" text-anchor="start" class="record">{"00001b67-3841-4e…": {"000571": "sub-c03/ses-chro…"}}</text>
+<line class="rule" x1="24" x2="1456" y1="275" y2="275"/>
+<text x="24" y="295" text-anchor="start">content-id-to-nwb-file</text>
+<text x="330" y="295" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="560" y="295" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="311" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="860" y="295" text-anchor="middle" class="num">38.0 MB</text>
+<text x="970" y="295" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="295" text-anchor="middle" class="num">12.2 MB</text>
+<text x="1210" y="295" text-anchor="middle" class="num age" style="--age: #21812c; --age-dark: #55bf5c">2027-01-02 07:42</text>
+<text x="1385" y="295" text-anchor="middle" class="none">—</text>
+<text x="24" y="327" text-anchor="start" class="record">{"00003b22-9c54-4d…": {"001550": "sub-H113/sub-H11…"}}</text>
+<line class="rule" x1="24" x2="1456" y1="337" y2="337"/>
+<text x="24" y="357" text-anchor="start">usage-dandiset-path-to-asset-size</text>
+<text x="330" y="357" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="560" y="357" text-anchor="start" class="list">dandiset-id-to-total-size</text>
+<text x="860" y="357" text-anchor="middle" class="num">44.8 MB</text>
+<text x="970" y="357" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="357" text-anchor="middle" class="num">22.5 MB</text>
+<text x="1210" y="357" text-anchor="middle" class="num age" style="--age: #20812d; --age-dark: #54bf5c">2027-01-02 07:51</text>
+<text x="1385" y="357" text-anchor="middle" class="none">—</text>
+<text x="24" y="373" text-anchor="start" class="record">{"00001b67-3841-4e…": 99416}</text>
+<line class="rule" x1="24" x2="1456" y1="383" y2="383"/>
+<text x="24" y="403" text-anchor="start">content-id-to-valid-nwb-file</text>
+<text x="330" y="403" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="560" y="403" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="560" y="419" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="560" y="435" text-anchor="start" class="list">valid-nwb-file-to-array-sizes</text>
+<text x="560" y="451" text-anchor="start" class="list">valid-nwb-file-to-byte-weighted-hill-numbers</text>
+<text x="560" y="467" text-anchor="start" class="list">valid-nwb-file-to-chunk-stats</text>
+<text x="560" y="483" text-anchor="start" class="list">valid-nwb-file-to-cophenetic-index</text>
+<text x="560" y="499" text-anchor="start" class="list">valid-nwb-file-to-number-of-datasets</text>
+<text x="560" y="515" text-anchor="start" class="list">valid-nwb-file-to-number-of-groups</text>
+<text x="560" y="531" text-anchor="start" class="list">valid-nwb-file-to-out-degrees</text>
+<text x="560" y="547" text-anchor="start" class="list">valid-nwb-file-to-sackin-index</text>
+<text x="860" y="403" text-anchor="middle" class="num">87.2 MB</text>
+<text x="970" y="403" text-anchor="middle" class="num">210 MB</text>
+<text x="1080" y="403" text-anchor="middle" class="num">16.7 MB</text>
+<text x="1210" y="403" text-anchor="middle" class="num age" style="--age: #477d00; --age-dark: #79ba3c">2027-01-02 00:13</text>
+<text x="1385" y="403" text-anchor="middle" class="none">—</text>
+<text x="24" y="563" text-anchor="start" class="record">{"0010fede-3cf2-47…": false}</text>
+<line class="rule" x1="24" x2="1456" y1="573" y2="573"/>
+<text x="24" y="593" text-anchor="start">dandiset-id-to-total-size</text>
+<text x="330" y="593" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="330" y="609" text-anchor="start" class="list">usage-dandiset-path-to-asset-size</text>
+<text x="560" y="593" text-anchor="start" class="list none">—</text>
+<text x="860" y="593" text-anchor="middle" class="num">32.4 kB</text>
+<text x="970" y="593" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="593" text-anchor="middle" class="num">7.34 kB</text>
+<text x="1210" y="593" text-anchor="middle" class="num age" style="--age: #537a00; --age-dark: #86b72c">2027-01-01 21:03</text>
+<text x="1385" y="593" text-anchor="middle" class="none">—</text>
+<text x="24" y="625" text-anchor="start" class="record">{"000004": 6197474020}</text>
+<line class="rule" x1="24" x2="1456" y1="635" y2="635"/>
+<text x="24" y="655" text-anchor="start">qualifying-lfp-content-ids</text>
+<text x="330" y="655" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="330" y="671" text-anchor="start" class="list">content-id-to-nwb-file</text>
+<text x="560" y="655" text-anchor="start" class="list">qualifying-aind-content-ids</text>
+<text x="860" y="655" text-anchor="middle" class="num">12.0 MB</text>
+<text x="970" y="655" text-anchor="middle" class="num">130 MB</text>
+<text x="1080" y="655" text-anchor="middle" class="num">5.36 MB</text>
+<text x="1210" y="655" text-anchor="middle" class="num age" style="--age: #288028; --age-dark: #5abf58">2027-01-02 06:43</text>
+<rect class="track" x="1314" y="647" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="647" width="80.0" height="8" rx="4"/>
+<text x="1456" y="655" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="687" text-anchor="start" class="record">{"00003b22-9c54-4d…": false}</text>
+<line class="rule" x1="24" x2="1456" y1="697" y2="697"/>
+<text x="24" y="717" text-anchor="start">valid-nwb-file-to-array-sizes</text>
+<text x="330" y="717" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="717" text-anchor="start" class="list">valid-nwb-file-to-byte-weighted-structure</text>
+<text x="860" y="717" text-anchor="middle" class="num">17.3 GB</text>
+<text x="970" y="717" text-anchor="middle" class="num">17.4 GB</text>
+<text x="1080" y="717" text-anchor="middle" class="num">688 MB</text>
+<text x="1210" y="717" text-anchor="middle" class="num age" style="--age: #278129; --age-dark: #59bf58">2027-01-02 06:55</text>
+<rect class="track" x="1314" y="709" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="709" width="80.0" height="8" rx="4"/>
+<text x="1456" y="717" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="733" text-anchor="start" class="record">{"00003b22-9c54-4d…": {"walk_status": "ok", "object_size_bytes": 1520113, "n_arrays": 110, "n_zero_byte_arrays": 0, "total_logical_bytes": 1644817, "total_storage_bytes": 767277, "arrays": [{"path":</text>
+<text x="24" y="749" text-anchor="start" class="record">"/acquisition/tas…", "section": "acquisition", "subsection": null, "shape": [1303], "dtype": "int64", "itemsize": 8, "logical_bytes": 10424, "storage_bytes": 431, "layout": "chunked", …}, …]}}</text>
+<line class="rule" x1="24" x2="1456" y1="759" y2="759"/>
+<text x="24" y="779" text-anchor="start">valid-nwb-file-to-byte-weighted-hill-numbers</text>
+<text x="330" y="779" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="779" text-anchor="start" class="list none">—</text>
+<text x="860" y="779" text-anchor="middle" class="num">91.7 MB</text>
+<text x="970" y="779" text-anchor="middle" class="num">151 MB</text>
+<text x="1080" y="779" text-anchor="middle" class="num">24.1 MB</text>
+<text x="1210" y="779" text-anchor="middle" class="num age" style="--age: #407e0e; --age-dark: #72bb44">2027-01-02 02:01</text>
+<rect class="track" x="1314" y="771" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="771" width="80.0" height="8" rx="4"/>
+<text x="1456" y="779" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="795" text-anchor="start" class="record">{"0000e170-82a4-40…": {"D0": 48, "D1": 1.0, "D2": 1.0, "D_inf": 1.0, "total_storage_bytes": 83886960, "datasets_walked": 48, "zero_storage": 0, "D0_logical": 48, "D1_logical": 1.0, "D2_logical": 1.0,</text>
+<text x="24" y="811" text-anchor="start" class="record">"D_inf_logical": 1.0, "total_logical_bytes": 83886560}}</text>
+<line class="rule" x1="24" x2="1456" y1="821" y2="821"/>
+<text x="24" y="841" text-anchor="start">valid-nwb-file-to-chunk-stats</text>
+<text x="330" y="841" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="841" text-anchor="start" class="list none">—</text>
+<text x="860" y="841" text-anchor="middle" class="num">59.5 MB</text>
+<text x="970" y="841" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="841" text-anchor="middle" class="num">8.14 MB</text>
+<text x="1210" y="841" text-anchor="middle" class="num age" style="--age: #407e0e; --age-dark: #72bb44">2027-01-02 02:01</text>
+<rect class="track" x="1314" y="833" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="833" width="80.0" height="8" rx="4"/>
+<text x="1456" y="841" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="857" text-anchor="start" class="record">{"00003b22-9c54-4d…": {"n_datasets": 110, "n_chunked": 56, "total_chunks": 110, "max_chunks_in_dataset": 1, "median_chunk_count": 1.0, "n_compressed": 56, "total_logical_bytes": 1644817,</text>
+<text x="24" y="873" text-anchor="start" class="record">"n_virtual_or_external": 0}}</text>
+<line class="rule" x1="24" x2="1456" y1="883" y2="883"/>
+<text x="24" y="903" text-anchor="start">valid-nwb-file-to-cophenetic-index</text>
+<text x="330" y="903" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="903" text-anchor="start" class="list none">—</text>
+<text x="860" y="903" text-anchor="middle" class="num">11.9 MB</text>
+<text x="970" y="903" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="903" text-anchor="middle" class="num">5.78 MB</text>
+<text x="1210" y="903" text-anchor="middle" class="num age" style="--age: #417e0c; --age-dark: #73bb43">2027-01-02 01:48</text>
+<rect class="track" x="1314" y="895" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="895" width="80.0" height="8" rx="4"/>
+<text x="1456" y="903" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="919" text-anchor="start" class="record">{"00003b22-9c54-4d…": 2570}</text>
+<line class="rule" x1="24" x2="1456" y1="929" y2="929"/>
+<text x="24" y="949" text-anchor="start">valid-nwb-file-to-number-of-datasets</text>
+<text x="330" y="949" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="949" text-anchor="start" class="list none">—</text>
+<text x="860" y="949" text-anchor="middle" class="num">11.5 MB</text>
+<text x="970" y="949" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="949" text-anchor="middle" class="num">5.67 MB</text>
+<text x="1210" y="949" text-anchor="middle" class="num age" style="--age: #3a7f18; --age-dark: #6bbc4b">2027-01-02 03:29</text>
+<rect class="track" x="1314" y="941" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="941" width="80.0" height="8" rx="4"/>
+<text x="1456" y="949" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="965" text-anchor="start" class="record">{"00003b22-9c54-4d…": 110}</text>
+<line class="rule" x1="24" x2="1456" y1="975" y2="975"/>
+<text x="24" y="995" text-anchor="start">valid-nwb-file-to-number-of-groups</text>
+<text x="330" y="995" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="995" text-anchor="start" class="list none">—</text>
+<text x="860" y="995" text-anchor="middle" class="num">11.4 MB</text>
+<text x="970" y="995" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="995" text-anchor="middle" class="num">5.62 MB</text>
+<text x="1210" y="995" text-anchor="middle" class="num age" style="--age: #437d08; --age-dark: #74bb42">2027-01-02 01:25</text>
+<rect class="track" x="1314" y="987" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="987" width="80.0" height="8" rx="4"/>
+<text x="1456" y="995" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="1011" text-anchor="start" class="record">{"00003b22-9c54-4d…": 33}</text>
+<line class="rule" x1="24" x2="1456" y1="1021" y2="1021"/>
+<text x="24" y="1041" text-anchor="start">valid-nwb-file-to-out-degrees</text>
+<text x="330" y="1041" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="1041" text-anchor="start" class="list none">—</text>
+<text x="860" y="1041" text-anchor="middle" class="num">49.2 MB</text>
+<text x="970" y="1041" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="1041" text-anchor="middle" class="num">7.67 MB</text>
+<text x="1210" y="1041" text-anchor="middle" class="num age" style="--age: #24812a; --age-dark: #57bf5a">2027-01-02 07:18</text>
+<rect class="track" x="1314" y="1033" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="1033" width="80.0" height="8" rx="4"/>
+<text x="1456" y="1041" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="1057" text-anchor="start" class="record">{"00003b22-9c54-4d…": {"n_internal_nodes": 29, "mean_out_degree": 4.897, "max_out_degree": 38, "variance_out_degree": 49.75, "median_out_degree": 2.0}}</text>
+<line class="rule" x1="24" x2="1456" y1="1067" y2="1067"/>
+<text x="24" y="1087" text-anchor="start">valid-nwb-file-to-sackin-index</text>
+<text x="330" y="1087" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="1087" text-anchor="start" class="list none">—</text>
+<text x="860" y="1087" text-anchor="middle" class="num">15.9 MB</text>
+<text x="970" y="1087" text-anchor="middle" class="num">80.0 MB</text>
+<text x="1080" y="1087" text-anchor="middle" class="num">6.24 MB</text>
+<text x="1210" y="1087" text-anchor="middle" class="num age" style="--age: #427d0a; --age-dark: #74bb42">2027-01-02 01:33</text>
+<rect class="track" x="1314" y="1079" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="1079" width="80.0" height="8" rx="4"/>
+<text x="1456" y="1087" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="1103" text-anchor="start" class="record">{"00003b22-9c54-4d…": -0.07453}</text>
+<line class="rule" x1="24" x2="1456" y1="1113" y2="1113"/>
+<text x="24" y="1133" text-anchor="start">qualifying-aind-content-ids</text>
+<text x="330" y="1133" text-anchor="start" class="list">qualifying-lfp-content-ids</text>
+<text x="330" y="1149" text-anchor="start" class="list">content-id-to-usage-dandiset-path</text>
+<text x="330" y="1165" text-anchor="start" class="list">content-id-to-valid-nwb-file</text>
+<text x="560" y="1133" text-anchor="start" class="list none">—</text>
+<text x="860" y="1133" text-anchor="middle" class="num">271 kB</text>
+<text x="970" y="1133" text-anchor="middle" class="num">231 MB</text>
+<text x="1080" y="1133" text-anchor="middle" class="num">130 kB</text>
+<text x="1210" y="1133" text-anchor="middle" class="num age" style="--age: #417e0c; --age-dark: #73bb43">2027-01-02 01:49</text>
+<rect class="track" x="1314" y="1125" width="80" height="8" rx="4"/>
+<rect class="bar" x="1314" y="1125" width="80.0" height="8" rx="4"/>
+<text x="1456" y="1133" text-anchor="end" class="num">100.0%</text>
+<text x="24" y="1181" text-anchor="start" class="record">{"00089114-fc52-44…": true}</text>
+<line class="rule" x1="24" x2="1456" y1="1191" y2="1191"/>
+<text x="24" y="1211" text-anchor="start">valid-nwb-file-to-byte-weighted-structure</text>
+<text x="330" y="1211" text-anchor="start" class="list">valid-nwb-file-to-array-sizes</text>
+<text x="560" y="1211" text-anchor="start" class="list none">—</text>
+<text x="860" y="1211" text-anchor="middle" class="num">230 MB</text>
+<text x="970" y="1211" text-anchor="middle" class="num">252 MB</text>
+<text x="1080" y="1211" text-anchor="middle" class="num">34.7 MB</text>
+<text x="1210" y="1211" text-anchor="middle" class="num age" style="--age: #6e7300; --age-dark: #a7ae00">2027-01-01 11:57</text>
+<text x="1385" y="1211" text-anchor="middle" class="none">—</text>
+<text x="24" y="1227" text-anchor="start" class="record">{"00003b22-9c54-4d…": {"d0": 110, "d1": 17.16, "d2": 12.49, "evenness": 0.156, "top1_share": 0.1665, "top5_share": 0.5179, "metadata_fraction": 0.4953, "metadata_fraction_clamped": false,</text>
+<text x="24" y="1243" text-anchor="start" class="record">"section_shares": {"acquisition": 0.6038, "general": 0.005862, "intervals": 0.3897, "other": 0.0001043, "specifications": 0.0005422}, "n_chunks_total": 56, "median_chunk_bytes": 1302.0}}</text>
+</svg>
